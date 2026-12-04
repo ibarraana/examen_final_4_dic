@@ -1,5 +1,5 @@
-import ModeloVacio from './modeloVacio.js'
+import Evento from './Evento.js'
 
 export {  
-    ModeloVacio 
+    Evento 
 }
