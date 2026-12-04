@@ -1,5 +1,5 @@
 import { sequelize, testConnection } from '../config/database.js'
-import modeloVacioSeeders from './modeloVacioSeeders.js'
+import EventoSeeder from './eventoSeeder.js'
 
 const runSeeds = async () => {
   try {
@@ -9,7 +9,7 @@ const runSeeds = async () => {
     
     await sequelize.sync({ force: false })
     
-    await modeloVacioSeeders.up()
+    await EventoSeeder.up()
 
     console.log('✅ Todos los seeders se ejecutaron con éxito.')
     process.exit(0);

@@ -17,7 +17,7 @@ const Evento = sequelize.define("Evento", {
         autoIncrement: true
     },
     nombre: {
-        type: DataTypes.STRING(50),
+        type: DataTypes.STRING(200),
         allowNull: false
     },
     cupoTotal: {

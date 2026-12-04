@@ -1,8 +1,8 @@
 import api from "index.js"
 
-export async function extraerModeloVacio() {
+export async function extraerEventos() {
     try {
-        const response = await api.get("/modelo-vacio")
+        const response = await api.get("/eventos")
         return response.data
     }
     catch(error) {
@@ -11,9 +11,9 @@ export async function extraerModeloVacio() {
     }
 }
 
-export async function extraerModeloVacioId(id) {
+export async function extraerEventoId(id) {
     try {
-        const response = await api.get("/modelo-vacio/:" + id)
+        const response = await api.get("/eventos/:" + id)
         return response.data
     }
     catch(error) {

@@ -16,21 +16,21 @@ const Cliente = sequelize.define("Cliente", {
         autoIncrement: true
     },
     nombre: {
-        type: DataTypes.STRING(50),
+        type: DataTypes.STRING(35),
         allowNull: false
     },
-    cupoTotal: {
+    cantidadEntradas: {
         type: DataTypes.INTEGER,
         allowNull: false
     },
-    imagen: {
-        type: DataTypes.TEXT,
-        allowNull: true  
+    eventoId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
     }
     }, {
-        tableName: "evento",
+        tableName: "cliente",
         timestamps: false
     }
 )
 
-export default Evento
+export default Cliente

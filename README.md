@@ -29,12 +29,11 @@ Deberás definir dos modelos relacionados entre sí (1 a N):
 
 3. Rutas y Controladores
 ● A. Carga de datos:
-○ eventos: Cargar con seed o manualmente en la tabla (mínimo 3
-artículos).
+○ eventos: Cargar con seed o manualmente en la tabla (mínimo 3 artículos).
 
 ● B. Listado (GET /api/eventos):
-○ Debe devolver todos los eventos. La respuesta DEBE incluir la lista de
-Clientes asociados a cada evento (anidados).
+○ Debe devolver todos los eventos. La respuesta DEBE incluir la lista de Clientes asociados a cada evento (anidados).
+
 ● C. Compra de Entradas (POST /api/clientes):
 ○ Recibe { eventoId, nombre, cantidadEntradas }.
 

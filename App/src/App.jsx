@@ -1,11 +1,11 @@
 import './App.css'
 
-import Componente1 from "./components/componente1"
+import Eventos from "./components/eventos"
 
 function App() {
   return (
     <>
-      <h1>.</h1>
+      <Eventos />
     </>
   )
 }

@@ -1,9 +1,11 @@
 import { Router } from "express"
 
-import { ModeloVacioRouter } from "./modeloVacioRouter.js"
+import { eventoRouter } from "./eventoRouter.js"
+import { clienteRouter } from "./clienteRouter.js"
 
 const ruteo = Router()
 
-ruteo.use('/modelo-vacio', ModeloVacioRouter)
+ruteo.use('/eventos', eventoRouter)
+ruteo.use('/cliente', clienteRouter)
 
 export default ruteo
