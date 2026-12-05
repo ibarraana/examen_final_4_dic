@@ -28,7 +28,7 @@ const Cliente = sequelize.define("Cliente", {
         allowNull: false
     }
     }, {
-        tableName: "cliente",
+        tableName: "clientes",
         timestamps: false
     }
 )

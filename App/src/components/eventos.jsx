@@ -1,4 +1,4 @@
-import EventoCard from "./components/eventocard"
+import EventoCard from "./eventocard"
 
 
 function Eventos() {

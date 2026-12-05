@@ -29,7 +29,7 @@ const Evento = sequelize.define("Evento", {
         allowNull: true  
     }
     }, {
-        tableName: "evento",
+        tableName: "eventos",
         timestamps: false
     }
 )
