@@ -18,7 +18,7 @@ function EventoCard() {
 
     return (
         <>
-            <table>
+            <table className="table table-striped">
                 <thead>
                     <tr>
                         <th>Nombre</th>
@@ -31,7 +31,8 @@ function EventoCard() {
                         <tr key={evento.id}>
                             <td>{evento.nombre}</td>
                             <td>{evento.cupoTotal}</td>
-                            <td><img src={evento.imagen} alt={evento.nombre} /></td>
+                            {/* Aqui hago mas pequeñas las imagenes porque se ponen muy grandes */}
+                            <td><img src={evento.imagen} alt={evento.nombre} width="250" height="250" /></td>
                         </tr>
                     ))}
                 </tbody>
