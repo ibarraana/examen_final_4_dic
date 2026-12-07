@@ -58,8 +58,8 @@ function EventoCard({listaEventos, listaClientes}) {
             )}
 
                 {listaClientes.map((cliente) => (
-                    <table key={cliente.id}>
-                        <tr>
+                    <table>
+                        <tr key={cliente.id}>
                             <td><li>{cliente.nombre}</li></td>
                             <td><button className="btn btn-red-500">Eliminar</button></td>
                         </tr>
