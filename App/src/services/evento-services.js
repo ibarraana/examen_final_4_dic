@@ -10,14 +10,3 @@ export async function extraerEventos() {
         throw error
     }
 }
-
-export async function extraerEventoId(id) {
-    try {
-        const response = await api.get("/eventos/:" + id)
-        return response.data
-    }
-    catch(error) {
-        console.log("Error al extraer el evento " + error)
-        throw error
-    } 
-}

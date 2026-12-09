@@ -1,5 +1,26 @@
-function EventoCard({listaEventos, listaClientes}) {
+function EventoCard({listaEventos, listaClientes, crearNuevoCliente, borrarCliente }) {
     
+    function administrarInformacionClientes(e, eventoId) {
+        e.preventDefault()
+
+        let nombre = e.target.nombre.value
+        let cantidadEntradas = Number(e.target.cantidadEntradas.value)
+
+        if (nombre == "" || cantidadEntradas <= 0) {
+            alert("Debe ingresar los datos correctamente")
+            return
+        }
+
+        let nuevoCliente = { 
+            nombre: nombre,
+            cantidadEntradas: cantidadEntradas,
+            eventoId: eventoId
+        }
+
+        crearNuevoCliente(nuevoCliente)
+
+        e.target.reset()
+    }
 
     return (
         <>
@@ -21,16 +42,16 @@ function EventoCard({listaEventos, listaClientes}) {
                                 {/* Aqui hago un formulario para comprar entradas */}
                                 {evento.cupoTotal > 0 ? (
                                     
-                                <form>
+                                <form onSubmit={(e) => administrarInformacionClientes(e, evento.id)}>
                                 <table>                                    
                                     <h2 className="text-2xl">Formulario de Compra:</h2>
                                     <tr>
                                         <td>Nombre del cliente</td>
-                                        <td><input type="text" placeholder="Aqui va el nombre" /></td>                                        
+                                        <td><input type="text" placeholder="Aqui va el nombre" name="nombre" /></td>                                        
                                     </tr>
                                     <tr>
                                         <td>Cantidad de entradas</td>
-                                        <td><input type="number" placeholder="Aqui va la cantidad de entradas" /></td>                                                                                
+                                        <td><input type="number" placeholder="Aqui va la cantidad de entradas" name="cantidadEntradas" /></td>                                                                                
                                     </tr>
                                     <tr>
                                         <td><button className="btn btn-blue-500" type="submit">Comprar</button></td>
@@ -61,7 +82,7 @@ function EventoCard({listaEventos, listaClientes}) {
                     <table>
                         <tr key={cliente.id}>
                             <td><li>{cliente.nombre}</li></td>
-                            <td><button className="btn btn-red-500">Eliminar</button></td>
+                            <td><button className="btn btn-red-500" onClick={() => borrarCliente(cliente.id) }>Eliminar</button></td>
                         </tr>
                     </table>
                     

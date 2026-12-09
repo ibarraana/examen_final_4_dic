@@ -6,6 +6,6 @@ import { clienteRouter } from "./clienteRouter.js"
 const ruteo = Router()
 
 ruteo.use('/eventos', eventoRouter)
-ruteo.use('/cliente', clienteRouter)
+ruteo.use('/clientes', clienteRouter)
 
 export default ruteo

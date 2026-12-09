@@ -29,8 +29,38 @@ function Eventos() {
             console.error("Error", error);
         });
     }, []);
+   
 
+    
+    function crearNuevoCliente(nuevoCliente) {
+        crearCliente(nuevoCliente)
+            .then(() => {
+                return extraerClientes()
+            })
+            .then((data) => {
+                setListaClientes(data)
+            })
+            .catch((error) => {
+                console.log("error", error)
+            })
+    }
 
+    function borrarCliente(id) {
+        eliminarCliente(id)
+            .then(() => {
+                return extraerClientes()
+            })
+            .then((data) => {
+                setListaClientes(data)
+            })
+            .catch((error) => {
+                console.log("error", error)
+            })
+    }
+        
+        
+        
+    
     return (
         <>
             <p className="text-4x1">ACLARACION! Me falto crear los clientes asociado al evento ID y eliminarlos, pero en la parte del Front, no me salio bien</p>
@@ -41,7 +71,7 @@ function Eventos() {
 
             <br /><br />
             
-            <EventoCard listaEventos={listaEventos} listaClientes={listaClientes} />
+            <EventoCard listaEventos={listaEventos} listaClientes={listaClientes} crearNuevoCliente={crearNuevoCliente} borrarCliente={borrarCliente} />
         </>
     )
 }
